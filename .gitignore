@@ -1,0 +1,41 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OpenFOAM generated time directories and decomposition
+case/**/[0-9]*/
+case/**/[0-9]*.[0-9]*/
+case/**/processor*/
+case/**/postProcessing/
+case/**/dynamicCode/
+case/**/VTK/
+case/**/constant/polyMesh/
+case/**/*.foam
+case/**/*.OpenFOAM
+
+# Generated meshes and large simulation outputs
+mesh/*.msh
+mesh/*.su2
+mesh/*.unv
+results/**
+!results/README.md
+figures/**
+!figures/README.md
+postprocess/**
+!postprocess/README.md
+
+# Temporary / editor / OS files
+*.bak
+*.tmp
+*.log
+*.swp
+.DS_Store
+Thumbs.db
+
+## Keep initial and boundary conditions
+!case/*/0/
+!case/*/0/**
+*.msh
+documentation/LOCAL_SETUP.md

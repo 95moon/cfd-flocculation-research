@@ -1,0 +1,23 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      nut;
+}
+
+dimensions      [0 2 -1 0 0 0 0];
+internalField   uniform 0;
+
+boundaryField
+{
+    rotorWalls
+    {
+        type            nutkWallFunction;
+        value           uniform 0;
+    }
+    tankWalls
+    {
+        type            nutkWallFunction;
+        value           uniform 0;
+    }
+}
