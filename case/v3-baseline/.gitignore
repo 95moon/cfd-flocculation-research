@@ -1,0 +1,11 @@
+bench*/
+log.*
+frames/
+*.pvsm
+*.npz
+*.gif
+old-control.reference
+residuals.csv
+*.png
+!horizontal.png
+!summary.png

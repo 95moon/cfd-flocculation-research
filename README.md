@@ -12,9 +12,9 @@ An independent, ongoing CFD learning and research project focused on hydrodynami
 
 ## Current project status
 
-This repository records an ongoing independent study. The existing three-dimensional stirred-tank case is a prototype used for learning OpenFOAM and ParaView workflows. Its rotating-zone definition and physical setup still require verification; current outputs should not be interpreted as validated predictions or final research conclusions.
+The [V3 hybrid MRF baseline](case/v3-baseline/README.md) now covers 15 s from rest in a closed, rigid-lid tank at 60 rpm. The 176,588-cell mesh has a localized rotor zone. The original 361k-cell prototype assigned the whole tank to the rotor and is excluded from quantitative comparisons.
 
-The next development milestone is a well-defined two-dimensional baseline model, followed by controlled extension to transient rotating-impeller simulations.
+The new baseline supports preliminary comparisons of bulk circulation. Wall treatment, grid sensitivity and transient blade passage still require separate studies. The case includes a checksummed input mesh and compact diagnostics. Full time directories and solver logs remain local.
 
 ## Tools
 
@@ -46,6 +46,6 @@ This is a personal learning and research-development project, not a completed or
 ## Development milestones
 - Cavity-flow setup: initial finite-volume workflow.
 - Stirred-tank V1/V2: early 3D geometry and MRF prototypes; V1 and V2-MRF are partial archival configurations.
-- Stirred-tank V3: approximately 361,000 cells and 3 s of simulated time; the rotating-cell zone selection requires correction before quantitative interpretation.
-- Next: a 2D baseline, then a verified transient rotating mesh.
+- Stirred-tank V3 hybrid baseline with a fixed blade position under MRF. See [run details](case/v3-baseline/README.md) and the [parameter history](documentation/V3_MRF_审核与参数台账.md).
+- Next steps include near-wall comparisons, mesh sensitivity and transient sliding mesh.
 - Each completed example will be recorded in a separate Git commit with its setup, limitations, and selected verified results.
