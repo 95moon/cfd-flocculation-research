@@ -1,0 +1,8 @@
+nProcs : 16
+Create mesh for time = 30
+    - selected 45740 cell(s) with volume 0.0033080642
+Time = 30.001s
+Time = 45s
+ExecutionTime = 1098.3294 s  ClockTime = 1099 s
+End
+Finalising parallel run
