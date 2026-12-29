@@ -1,0 +1,5 @@
+*.npy
+log.*
+*_A0.png
+*_C0.png
+*_delta.png

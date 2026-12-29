@@ -1,0 +1,251 @@
+bb0ad7b13aa19e9f34102d56d50af172c18d69c629d7175cf463f1eb4bef07fe  ./functionObjects/forces/forces/forces.C
+106:    // Centre of rotation for moment calculations
+84220c57df0388270d8ac0ff27c9affc3915df2ebd15bb95a3b59af4c0dfc301  ./functionObjects/forces/forcesBase/forcesBase.C
+99:                << "moments" << forceTypes;
+142:                const word m("moments" + jn + forceTypes);
+208:Foam::functionObjects::forcesBase::devTau() const
+210:    typedef incompressible::momentumTransportModel icoModel;
+211:    typedef compressible::momentumTransportModel cmpModel;
+212:    typedef phaseIncompressible::momentumTransportModel phaseIcoModel;
+213:    typedef phaseCompressible::momentumTransportModel phaseCmpModel;
+215:    const word& modelName = momentumTransportModel::typeName;
+219:      : IOobject::groupName(momentumTransportModel::typeName, phaseName_);
+223:        const incompressible::momentumTransportModel& model =
+226:        return alpha()*rho()*model.devSigma();
+233:        return alpha()*model.devTau();
+240:        return rho()*model.devSigma();
+247:        return model.devTau();
+265:        return -rho()*nu*dev(twoSymm(fvc::grad(U)));
+280:    typedef incompressible::momentumTransportModel icoModel;
+281:    typedef compressible::momentumTransportModel cmpModel;
+282:    typedef phaseIncompressible::momentumTransportModel phaseIcoModel;
+283:    typedef phaseCompressible::momentumTransportModel phaseCmpModel;
+285:    const word& modelName = momentumTransportModel::typeName;
+289:      : IOobject::groupName(momentumTransportModel::typeName, phaseName_);
+293:        const incompressible::momentumTransportModel& model =
+433:    const vectorField& fN,
+434:    const vectorField& fT,
+441:        force_[0][0] += sum(fN);
+442:        force_[1][0] += sum(fT);
+444:        moment_[0][0] += sum(Md^fN);
+445:        moment_[1][0] += sum(Md^fT);
+446:        moment_[2][0] += sum(Md^fP);
+456:            force_[0][bini] += fN[i];
+457:            force_[1][bini] += fT[i];
+459:            moment_[0][bini] += Md[i]^fN[i];
+460:            moment_[1][bini] += Md[i]^fT[i];
+461:            moment_[2][bini] += Md[i]^fP[i];
+490:        << "    sum of moments:" << nl
+491:        << "        pressure : " << sum(moment_[0]) << nl
+492:        << "        viscous  : " << sum(moment_[1]) << nl
+493:        << "        porous   : " << sum(moment_[2])
+505:            << sum(moment_[0]) << setw(1) << ' '
+506:            << sum(moment_[1]) << setw(1) << ' '
+507:            << sum(moment_[2]) << setw(1) << ')';
+514:            << sum(moment_[0]) << setw(1) << ' '
+515:            << sum(moment_[1]) << setw(1) << ')';
+530:    List<Field<vector>> m(moment_);
+589:    moment_(3),
+622:    moment_(3),
+734:                moment_[i].setSize(1);
+745:            forAllConstIter(labelHashSet, patchSet_, iter)
+747:                const label patchi = iter.key();
+771:            // allocate storage for forces and moments
+775:                moment_[i].setSize(nBin_);
+782:        // allocate storage for forces and moments
+786:        moment_[0].setSize(1);
+787:        moment_[1].setSize(1);
+788:        moment_[2].setSize(1);
+805:    moment_[0] = Zero;
+806:    moment_[1] = Zero;
+807:    moment_[2] = Zero;
+813:        const surfaceVectorField::Boundary& Sfb =
+816:        forAllConstIter(labelHashSet, patchSet_, iter)
+818:            const label patchi = iter.key();
+825:            const scalarField sA(mag(Sfb[patchi]));
+828:            const vectorField fN
+830:                Sfb[patchi]/sA
+832:                    Sfb[patchi] & fD.boundaryField()[patchi]
+836:            // Tangential force (total force minus normal fN)
+837:            const vectorField fT(sA*fD.boundaryField()[patchi] - fN);
+842:            applyBins(Md, fN, fT, fP, mesh_.C().boundaryField()[patchi]);
+849:        const surfaceVectorField::Boundary& Sfb =
+852:        tmp<volSymmTensorField> tdevTau = devTau();
+853:        const volSymmTensorField::Boundary& devTaub =
+854:            tdevTau().boundaryField();
+859:        forAllConstIter(labelHashSet, patchSet_, iter)
+861:            const label patchi = iter.key();
+868:            const vectorField fN
+872:               *Sfb[patchi]
+876:            const vectorField fT(Sfb[patchi] & devTaub[patchi]);
+880:            applyBins(Md, fN, fT, fP, mesh_.C().boundaryField()[patchi]);
+901:        forAllConstIter(HashTable<const porosityModel*>, models, iter)
+903:            const porosityModel& pm = *iter();
+919:    Pstream::listCombineGather(moment_, plusEqOp<vectorField>());
+921:    Pstream::listCombineScatter(moment_);
+937:Foam::vector Foam::functionObjects::forcesBase::momentEff() const
+939:    return sum(moment_[0]) + sum(moment_[1]) + sum(moment_[2]);
+dd24477048366f87a083979684037908f00795176cdb0440ff157cc4724033bc  ./functionObjects/field/wallShearStress/wallShearStress.C
+76:    volVectorField::Boundary& wallShearStressBf =
+79:    forAllConstIter(labelHashSet, patchSet_, iter)
+81:        label patchi = iter.key();
+83:        const vectorField& Sfp = mesh_.Sf().boundaryField()[patchi];
+84:        const scalarField& magSfp = mesh_.magSf().boundaryField()[patchi];
+86:        wallShearStressBf[patchi] = (-Sfp/magSfp) & tau.boundaryField()[patchi];
+151:        forAllConstIter(labelHashSet, patchSet_, iter)
+153:            const label patchi = iter.key();
+183:    typedef compressible::momentumTransportModel cmpModel;
+184:    typedef incompressible::momentumTransportModel icoModel;
+186:    const word momentumTransportModelName
+188:        IOobject::groupName(momentumTransportModel::typeName, phaseName_)
+191:    if (mesh_.foundObject<cmpModel>(momentumTransportModelName))
+194:            mesh_.lookupObject<cmpModel>(momentumTransportModelName);
+196:        return store(fieldName, calcShearStress(model.devTau()));
+198:    else if (mesh_.foundObject<icoModel>(momentumTransportModelName))
+201:            mesh_.lookupObject<icoModel>(momentumTransportModelName);
+203:        return store(fieldName, calcShearStress(model.devSigma()));
+231:    forAllConstIter(labelHashSet, patchSet_, iter)
+233:        label patchi = iter.key();
+61608d559803fa048e54900788242cade9ab4c785d90766e76bb111e0a32b7f9  ./MomentumTransportModels/momentumTransportModels/linearViscousStress/linearViscousStress.C
+69:Foam::linearViscousStress<BasicMomentumTransportModel>::devTau() const
+73:        this->groupName("devTau"),
+74:        (-(this->alpha_*this->rho_*this->nuEff()))
+75:       *dev(twoSymm(fvc::grad(this->U_)))
+91:            -(this->alpha_*this->rho_*this->nuEff())*dev2(T(fvc::grad(U))),
+99:      - fvm::laplacian(this->alpha_*this->rho_*this->nuEff(), U)
+114:      - fvm::laplacian(this->alpha_*rho*this->nuEff(), U)
+117:            -(this->alpha_*rho*this->nuEff())*dev2(T(fvc::grad(U))),
+b4c3f38d5a5057fb9e10f3a0e237907fa3bfe1507a4d789a58735017570d4c51  ./MomentumTransportModels/momentumTransportModels/derivedFvPatchFields/wallFunctions/nutWallFunctions/nutkWallFunction/nutkWallFunctionFvPatchScalarField.C
+27:#include "momentumTransportModel.H"
+44:    const momentumTransportModel& turbModel =
+45:        db().lookupType<momentumTransportModel>(internalField().group());
+53:    const scalar Cmu25 = pow025(Cmu_);
+55:    tmp<scalarField> tnutw(new scalarField(patch().size(), 0.0));
+56:    scalarField& nutw = tnutw.ref();
+58:    forAll(nutw, facei)
+62:        scalar yPlus = Cmu25*y[facei]*sqrt(k[celli])/nuw[facei];
+64:        if (yPlus > yPlusLam_)
+66:            nutw[facei] = nuw[facei]*(yPlus*kappa_/log(E_*yPlus) - 1.0);
+70:    return tnutw;
+111:tmp<scalarField> nutkWallFunctionFvPatchScalarField::yPlus() const
+115:    const momentumTransportModel& turbModel =
+116:        db().lookupType<momentumTransportModel>(internalField().group());
+122:    tmp<scalarField> kwc = k.boundaryField()[patchi].patchInternalField();
+126:    return pow025(Cmu_)*y*sqrt(kwc)/nuw;
+7c9a49e19ed0b721064d2aa5dfc2b3ef1897a342297e14c9b53673d93571a27e  ./MomentumTransportModels/momentumTransportModels/derivedFvPatchFields/wallFunctions/nutWallFunctions/nutWallFunction/nutWallFunctionFvPatchScalarField.C
+27:#include "momentumTransportModel.H"
+60:    writeEntry(os, "Cmu", Cmu_);
+61:    writeEntry(os, "kappa", kappa_);
+62:    writeEntry(os, "E", E_);
+76:    Cmu_(dict.lookupOrDefault<scalar>("Cmu", dimless, 0.09)),
+77:    kappa_(dict.lookupOrDefault<scalar>("kappa", dimless, 0.41)),
+78:    E_(dict.lookupOrDefault<scalar>("E", dimless, 9.8)),
+79:    yPlusLam_(yPlusLam(kappa_, E_))
+94:    Cmu_(ptf.Cmu_),
+95:    kappa_(ptf.kappa_),
+96:    E_(ptf.E_),
+97:    yPlusLam_(ptf.yPlusLam_)
+100:    mapper(*this, ptf, [&](){ return this->patchInternalField(); });
+111:    Cmu_(wfpsf.Cmu_),
+112:    kappa_(wfpsf.kappa_),
+113:    E_(wfpsf.E_),
+114:    yPlusLam_(wfpsf.yPlusLam_)
+123:Foam::nutWallFunctionFvPatchScalarField::nutw
+125:    const momentumTransportModel& turbModel,
+137:Foam::scalar Foam::nutWallFunctionFvPatchScalarField::yPlusLam
+139:    const scalar kappa,
+149:        ypl = log(max(E*ypl, 1))/kappa;
+161:            ypl = log(max(E*ypl, 1))/kappa;
+169:Foam::scalar Foam::nutWallFunctionFvPatchScalarField::yPlusLam() const
+171:    return yPlusLam_;
+181:    mapper(*this, ptf, [&](){ return this->patchInternalField(); });
+28ddc8e485869e61c5182ecff158dca232ab31829a8d9568a162ee7dd81ab222  ./MomentumTransportModels/momentumTransportModels/derivedFvPatchFields/wallFunctions/nutWallFunctions/nutUSpaldingWallFunction/nutUSpaldingWallFunctionFvPatchScalarField.C
+27:#include "momentumTransportModel.H"
+43:    const momentumTransportModel& turbModel =
+44:        db().lookupType<momentumTransportModel>(internalField().group());
+47:    const scalarField magGradU(mag(Uw.snGrad()));
+54:        sqr(calcUTau(magGradU))/(magGradU + rootVSmall) - nuw
+61:    const scalarField& magGradU
+66:    const momentumTransportModel& turbModel =
+67:        db().lookupType<momentumTransportModel>(internalField().group());
+72:    const scalarField magUp(mag(Uw.patchInternalField() - Uw));
+77:    const scalarField& nutw = *this;
+79:    tmp<scalarField> tuTau(new scalarField(patch().size(), 0.0));
+80:    scalarField& uTau = tuTau.ref();
+82:    forAll(uTau, facei)
+84:        scalar ut = sqrt((nutw[facei] + nuw[facei])*magGradU[facei]);
+88:            int iter = 0;
+93:                scalar kUu = min(kappa_*magUp[facei]/ut, 50);
+94:                scalar fkUu = exp(kUu) - 1 - kUu*(1 + 0.5*kUu);
+98:                    + magUp[facei]/ut
+99:                    + 1/E_*(fkUu - 1.0/6.0*kUu*sqr(kUu));
+103:                  + magUp[facei]/sqr(ut)
+104:                  + 1/E_*kUu*fkUu/ut;
+106:                scalar uTauNew = ut + f/df;
+107:                err = mag((ut - uTauNew)/ut);
+108:                ut = uTauNew;
+110:            } while (ut > rootVSmall && err > 0.01 && ++iter < 10);
+112:            uTau[facei] = max(0.0, ut);
+116:    return tuTau;
+160:tmp<scalarField> nutUSpaldingWallFunctionFvPatchScalarField::yPlus() const
+164:    const momentumTransportModel& turbModel =
+165:        db().lookupType<momentumTransportModel>(internalField().group());
+172:    return y*calcUTau(mag(Uw.snGrad()))/nuw;
+44124db8ae3a676c975f12141f8380613e0743f90c3b913bec0247f91760a4de  ./MomentumTransportModels/momentumTransportModels/derivedFvPatchFields/wallFunctions/epsilonWallFunctions/epsilonWallFunction/epsilonWallFunctionFvPatchScalarField.C
+28:#include "momentumTransportModel.H"
+37:    const momentumTransportModel& mtm
+42:    const nutWallFunctionFvPatchScalarField& nutw =
+43:        nutWallFunctionFvPatchScalarField::nutw(mtm, patchi);
+55:    const scalarField magGradUw(mag(Uw.snGrad()));
+57:    const scalar Cmu25 = pow025(nutw.Cmu());
+58:    const scalar Cmu75 = pow(nutw.Cmu(), 0.75);
+70:    forAll(nutw, facei)
+74:        const scalar yPlus = Cmu25*y[facei]*sqrt(k[celli])/nuw[facei];
+76:        if (yPlus > nutw.yPlusLam())
+78:            G[facei] =
+79:                (nutw[facei] + nuw[facei])
+80:               *magGradUw[facei]
+81:               *Cmu25*sqrt(k[celli])
+82:              /(nutw.kappa()*y[facei]);
+84:            epsilon[facei] =
+85:                Cmu75*k[celli]*sqrt(k[celli])/(nutw.kappa()*y[facei]);
+89:            G[facei] = 0;
+91:            epsilon[facei] = 2*k[celli]*nuw[facei]/sqr(y[facei]);
+106:    // Lookup the momentum transport model
+107:    const momentumTransportModel& mtm =
+108:        db().lookupType<momentumTransportModel>(internalField().group());
+112:        db().lookupObjectRef<VolInternalField<scalar>>(mtm.GName());
+150:    UIndirectList<scalar>(G, wallCells()) =
+151:        (1 - wallCellFraction())*scalarField(G, wallCells())
+153:    UIndirectList<scalar>(epsilon, wallCells()) =
+154:        (1 - wallCellFraction())*scalarField(epsilon, wallCells())
+169:    matrix.setValues(wallCells(), wallCellEpsilonPtr_(), wallCellFraction());
+253:    operator==(patchInternalField());
+84fec03f2349814452a71744cfff3c21824fec6fb99a2f2df1c34f1857515052  ./MomentumTransportModels/momentumTransportModels/RAS/kEpsilon/kEpsilon.C
+43:    tmp<volScalarField> tCmuk2(Cmu_*sqr(k_));
+44:    epsilon_ = max(epsilon_, tCmuk2()/(this->nutMaxCoeff_*this->nu()));
+45:    return tCmuk2;
+52:    this->nut_ = boundEpsilon()/epsilon_;
+80:            epsilon_,
+81:            dimVolume*this->rho_.dimensions()*epsilon_.dimensions()
+113:    Cmu_
+117:            "Cmu",
+180:    epsilon_
+210:        Cmu_.readIfPresent(this->coeffDict());
+256:        this->GName(),
+257:        nut()*(dev(twoSymm(tgradU().v())) && tgradU().v())
+262:    epsilon_.boundaryFieldRef().updateCoeffs();
+267:        fvm::ddt(alpha, rho, epsilon_)
+268:      + fvm::div(alphaRhoPhi, epsilon_)
+269:      - fvm::laplacian(alpha*rho*DepsilonEff(), epsilon_)
+271:        C1_*alpha()*rho()*G*epsilon_()/k_()
+272:      - fvm::SuSp(((2.0/3.0)*C1_ - C3_)*alpha()*rho()*divU, epsilon_)
+273:      - fvm::Sp(C2_*alpha()*rho()*epsilon_()/k_(), epsilon_)
+275:      + fvModels.source(alpha, rho, epsilon_)
+280:    epsEqn.ref().boundaryManipulate(epsilon_.boundaryFieldRef());
+282:    fvConstraints.constrain(epsilon_);
+288:        fvm::ddt(alpha, rho, k_)
+289:      + fvm::div(alphaRhoPhi, k_)
+290:      - fvm::laplacian(alpha*rho*DkEff(), k_)
+293:      - fvm::SuSp((2.0/3.0)*alpha()*rho()*divU, k_)
+294:      - fvm::Sp(alpha()*rho()*epsilon_()/k_(), k_)
