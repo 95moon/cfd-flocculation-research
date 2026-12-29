@@ -85,3 +85,7 @@
 ### 第七阶段第三部分补充｜ε 分支专项复核
 
 [补充报告](v3-phase7-turbulent-kinetic-energy-audit/branch-audit-addendum.md)。Foundation 12 的 ε 黏性分支按阈值直接选择。本机实现无 lowReCorrection 或 blending 开关。阈值 11.530107 保持，切换点比值修正为 4.218332，原值 14.061107 漏乘 √Cμ。异常为 40 个独立轴面上的 553 个组别面次，530 条仅与另一公式更接近，逐条成因未经同步记录验证。
+
+## 第八阶段｜G0 网格审核与 G1/G2 设计
+
+[设计交付](v3-phase8-mesh-sensitivity/README.md)。冻结 G0 重新通过 Foundation 12 的全拓扑/几何检查。176588 单元，32.831° 最大非正交、0.44676 最大 skewness、15.879 最大 aspect ratio。叶尖端面仅 40 个邻接单元，轴向 8 mm。保留内缘与转轴间隙、共享 MRF 接口与 A0 壁律，拟先建 30–40 万 G1，再按局部分辨率与实测内存评估 60–80 万 G2。设计待确认，本阶段没有生成新网格或启动求解。
