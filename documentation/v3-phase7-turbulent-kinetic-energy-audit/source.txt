@@ -1,0 +1,66 @@
+84fec03f2349814452a71744cfff3c21824fec6fb99a2f2df1c34f1857515052  kEpsilon.C
+ba88783c418d304c20630220740cd261e7bb66ed8ff2ef3633a33eb31c45b078  kEpsilon.H
+7c9a49e19ed0b721064d2aa5dfc2b3ef1897a342297e14c9b53673d93571a27e  nutWallFunctionFvPatchScalarField.C
+44124db8ae3a676c975f12141f8380613e0743f90c3b913bec0247f91760a4de  epsilonWallFunctionFvPatchScalarField.C
+56:            sigmak      1.0;
+98:            dimensionedScalar sigmak_;
+161:        tmp<volScalarField> DkEff() const
+165:                "DkEff",
+166:                (this->nut_/sigmak_ + this->nu())
+27:#include "fvModels.H"
+41:tmp<volScalarField> kEpsilon<BasicMomentumTransportModel>::boundEpsilon()
+50:void kEpsilon<BasicMomentumTransportModel>::correctNut()
+52:    this->nut_ = boundEpsilon()/epsilon_;
+59:tmp<fvScalarMatrix> kEpsilon<BasicMomentumTransportModel>::kSource() const
+96:    const surfaceScalarField& alphaRhoPhi,
+108:        alphaRhoPhi,
+193:    bound(k_, this->kMin_);
+194:    boundEpsilon();
+237:    const surfaceScalarField& alphaRhoPhi = this->alphaRhoPhi_;
+240:    const Foam::fvModels& fvModels(Foam::fvModels::New(this->mesh_));
+257:        nut()*(dev(twoSymm(tgradU().v())) && tgradU().v())
+262:    epsilon_.boundaryFieldRef().updateCoeffs();
+267:        fvm::ddt(alpha, rho, epsilon_)
+268:      + fvm::div(alphaRhoPhi, epsilon_)
+269:      - fvm::laplacian(alpha*rho*DepsilonEff(), epsilon_)
+272:      - fvm::SuSp(((2.0/3.0)*C1_ - C3_)*alpha()*rho()*divU, epsilon_)
+273:      - fvm::Sp(C2_*alpha()*rho()*epsilon_()/k_(), epsilon_)
+275:      + fvModels.source(alpha, rho, epsilon_)
+283:    boundEpsilon();
+286:    tmp<fvScalarMatrix> kEqn
+288:        fvm::ddt(alpha, rho, k_)
+289:      + fvm::div(alphaRhoPhi, k_)
+290:      - fvm::laplacian(alpha*rho*DkEff(), k_)
+293:      - fvm::SuSp((2.0/3.0)*alpha()*rho()*divU, k_)
+294:      - fvm::Sp(alpha()*rho()*epsilon_()/k_(), k_)
+295:      + kSource()
+296:      + fvModels.source(alpha, rho, k_)
+299:    kEqn.ref().relax();
+300:    fvConstraints.constrain(kEqn.ref());
+301:    solve(kEqn);
+303:    bound(k_, this->kMin_);
+305:    correctNut();
+61:    writeEntry(os, "kappa", kappa_);
+77:    kappa_(dict.lookupOrDefault<scalar>("kappa", dimless, 0.41)),
+78:    E_(dict.lookupOrDefault<scalar>("E", dimless, 9.8)),
+79:    yPlusLam_(yPlusLam(kappa_, E_))
+95:    kappa_(ptf.kappa_),
+112:    kappa_(wfpsf.kappa_),
+143:    const scalar ypl0 = 12.0;
+145:    scalar ypl = ypl0;
+149:        ypl = log(max(E*ypl, 1))/kappa;
+155:    if (ypl > ypl0)
+161:            ypl = log(max(E*ypl, 1))/kappa;
+57:    const scalar Cmu25 = pow025(nutw.Cmu());
+58:    const scalar Cmu75 = pow(nutw.Cmu(), 0.75);
+74:        const scalar yPlus = Cmu25*y[facei]*sqrt(k[celli])/nuw[facei];
+76:        if (yPlus > nutw.yPlusLam())
+81:               *Cmu25*sqrt(k[celli])
+85:                Cmu75*k[celli]*sqrt(k[celli])/(nutw.kappa()*y[facei]);
+138:            Pair<tmp<scalarField>> GandEpsilon = epsilonPf.calculate(mtm);
+151:        (1 - wallCellFraction())*scalarField(G, wallCells())
+152:      + wallCellFraction()*wallCellGPtr_();
+154:        (1 - wallCellFraction())*scalarField(epsilon, wallCells())
+155:      + wallCellFraction()*wallCellEpsilonPtr_();
+169:    matrix.setValues(wallCells(), wallCellEpsilonPtr_(), wallCellFraction());
+253:    operator==(patchInternalField());
