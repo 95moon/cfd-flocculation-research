@@ -1,0 +1,94 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 12-86e126a7bc4d
+Date   : Dec 29 2026
+Time   : 15:12:32
+I/O    : uncollated
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create polyMesh for time = constant
+
+Enabling all (cell, face, edge, point) topology checks.
+
+Enabling all geometry checks.
+
+Time = constant
+
+Mesh stats
+    points:           191871
+    faces:            887468
+    internal faces:   864280
+    cells:            346332
+    faces per cell:   5.0580021
+    boundary patches: 2
+    point zones:      0
+    face zones:       0
+    cell zones:       2
+
+Overall number of cells of each type:
+    hexahedra:     20088
+    prisms:        326244
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points   Surface topology
+    tankWalls           18804    13455    ok (non-closed singly connected)
+    rotorWalls          4384     4041     ok (non-closed singly connected)
+
+Checking geometry...
+    Overall domain bounding box (-0.15 -0.15 0) (0.15 0.15 0.35)
+    Patch bounding boxes
+        tankWalls            (-0.15 -0.15 0) (0.15 0.15 0.35)
+        rotorWalls           (-0.075 -0.075 0.1) (0.075 0.075 0.35)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Max cell openness = 2.2087724e-16 OK.
+    Max aspect ratio = 10.309636 OK.
+    Minimum face area = 1.1411369e-06. Maximum face area = 0.0001.  Face area magnitudes OK.
+    Min volume = 5.7056844e-09. Max volume = 5.8823529e-07.  Total volume = 0.031397666.  Cell volumes OK.
+    Mesh non-orthogonality Max: 27.116935 average: 4.4813943
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 0.47795606 OK.
+    Coupled point location match (average 0) OK.
+    Face tets OK.
+    Min/max edge length = 0.0014054087 0.010188075 OK.
+    All angles in faces OK.
+    Face flatness (1 = flat, 0 = butterfly) : min = 1  average = 1
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 0.084121082 average: 3.2939953
+    Cell determinant check OK.
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.18821795 average: 0.4804245
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.1738933 average: 0.93220003
+    Face volume ratio check OK.
+
+Mesh OK.
+
+End

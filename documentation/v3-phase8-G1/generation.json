@@ -1,0 +1,37 @@
+{
+  "nodes": 191871,
+  "cells": 346332,
+  "layers": 62,
+  "counts": {
+    "(5, 2)": 20088,
+    "(6, 2)": 257772,
+    "(6, 1)": 68472
+  },
+  "surface_classes": {
+    "1": "outer_fluid",
+    "2": "outer_fluid",
+    "3": "outer_fluid",
+    "4": "outer_fluid",
+    "6": "outer_fluid",
+    "7": "outer_fluid",
+    "8": "outer_fluid",
+    "9": "outer_fluid",
+    "11": "shaft",
+    "12": "blade",
+    "13": "blade",
+    "14": "blade",
+    "15": "blade",
+    "16": "outer_fluid",
+    "17": "rotor_fluid"
+  },
+  "structured_shell_surfaces": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+  ]
+}

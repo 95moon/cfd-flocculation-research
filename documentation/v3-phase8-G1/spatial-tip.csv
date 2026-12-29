@@ -1,0 +1,2 @@
+time,threshold,tipPoints,G0highPoints,G1highPoints,intersection,union,Jaccard,G0toG1_nearest_p95_m,G1toG0_nearest_p95_m
+75.0,0.04773475878468852,14874,1360,1747,1185,1922,0.6165452653485952,0.0038513333333333177,0.005250091743246022

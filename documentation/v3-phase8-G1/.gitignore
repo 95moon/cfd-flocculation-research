@@ -1,0 +1,8 @@
+log.*
+*.npy
+*.vtk
+work.txt
+progress*.csv
+preview/
+*.npz
+G1-[0-9]*-[0-9]*-*.csv

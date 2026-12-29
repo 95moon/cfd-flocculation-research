@@ -1,0 +1,26 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+
+actions
+(
+    {
+        name    rotorCells;
+        type    cellSet;
+        action  new;
+        source  cylinderToCell;
+        point1  (0 0 0.10);
+        point2  (0 0 0.25);
+        radius  0.085;
+    }
+    {
+        name    rotor;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        set     rotorCells;
+    }
+);
