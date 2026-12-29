@@ -1,0 +1,9 @@
+frozen 364 unchanged, regenerated diagnostics 0
+A0 364 unchanged, regenerated diagnostics 0
+A0 16 ranks confirmed
+A0 150 reconstructed fields sets OK
+warnings 0
+C0 334 unchanged, regenerated diagnostics 30
+C0 16 ranks confirmed
+C0 150 reconstructed fields sets OK
+warnings 0
