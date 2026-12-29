@@ -1,0 +1,17 @@
+group,phase,field,patch,type,hasLowReCorrection,hasBlending,Cmu_effective,kappa_effective,E_effective,snapshots
+A0,restart,epsilon,rotorWalls,epsilonWallFunction,0,0,0.09,0.41,9.8,1
+A0,restart,epsilon,tankWalls,epsilonWallFunction,0,0,0.09,0.41,9.8,1
+A0,restart,nut,rotorWalls,nutkWallFunction,0,0,0.09,0.41,9.8,1
+A0,restart,nut,tankWalls,nutkWallFunction,0,0,0.09,0.41,9.8,1
+A0,sampled,epsilon,rotorWalls,epsilonWallFunction,0,0,0.09,0.41,9.8,50
+A0,sampled,epsilon,tankWalls,epsilonWallFunction,0,0,0.09,0.41,9.8,50
+A0,sampled,nut,rotorWalls,nutkWallFunction,0,0,0.09,0.41,9.8,50
+A0,sampled,nut,tankWalls,nutkWallFunction,0,0,0.09,0.41,9.8,50
+C0,restart,epsilon,rotorWalls,epsilonWallFunction,0,0,0.09,0.41,9.8,1
+C0,restart,epsilon,tankWalls,epsilonWallFunction,0,0,0.09,0.41,9.8,1
+C0,restart,nut,rotorWalls,nutUSpaldingWallFunction,0,0,0.09,0.41,9.8,1
+C0,restart,nut,tankWalls,nutkWallFunction,0,0,0.09,0.41,9.8,1
+C0,sampled,epsilon,rotorWalls,epsilonWallFunction,0,0,0.09,0.41,9.8,50
+C0,sampled,epsilon,tankWalls,epsilonWallFunction,0,0,0.09,0.41,9.8,50
+C0,sampled,nut,rotorWalls,nutUSpaldingWallFunction,0,0,0.09,0.41,9.8,50
+C0,sampled,nut,tankWalls,nutkWallFunction,0,0,0.09,0.41,9.8,50

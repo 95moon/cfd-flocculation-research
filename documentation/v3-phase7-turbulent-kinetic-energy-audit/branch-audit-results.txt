@@ -1,0 +1,12 @@
+Threshold 11.530107484491975 ratio at threshold 4.218332006521454
+Observed ratio 4.181267505494643 4.264157829358508
+Maximum boundary/internal epsilon difference 1.734723475976807e-18
+['A0', 'all', 315, 38, 315, np.int64(187)]
+['A0', 'opposite_closer', 304, 38, 304, np.int64(187)]
+['A0', 'same_closer', 11, 4, 11, np.int64(0)]
+['C0', 'all', 238, 38, 238, np.int64(158)]
+['C0', 'opposite_closer', 226, 38, 226, np.int64(158)]
+['C0', 'same_closer', 12, 7, 12, np.int64(0)]
+['union', 'all', 553, 40, 457, np.int64(345)]
+['union', 'opposite_closer', 530, 40, 443, np.int64(345)]
+['union', 'same_closer', 23, 7, 23, np.int64(0)]

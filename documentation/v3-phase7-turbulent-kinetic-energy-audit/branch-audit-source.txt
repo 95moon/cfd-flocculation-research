@@ -1,0 +1,59 @@
+44124db8ae3a676c975f12141f8380613e0743f90c3b913bec0247f91760a4de  src/MomentumTransportModels/momentumTransportModels/lnInclude/epsilonWallFunctionFvPatchScalarField.C
+1b61b2e24eef6b4dbc08882f6c00db82c85d08ca92524d721c68e05ac8c25cef  src/MomentumTransportModels/momentumTransportModels/lnInclude/epsilonWallFunctionFvPatchScalarField.H
+713e729c03b167820c34b65880f435a4417d1cff651f5d7076bab03a50301781  src/MomentumTransportModels/momentumTransportModels/lnInclude/wallCellWallFunctionFvPatchScalarField.C
+7c9a49e19ed0b721064d2aa5dfc2b3ef1897a342297e14c9b53673d93571a27e  src/MomentumTransportModels/momentumTransportModels/lnInclude/nutWallFunctionFvPatchScalarField.C
+84fec03f2349814452a71744cfff3c21824fec6fb99a2f2df1c34f1857515052  src/MomentumTransportModels/momentumTransportModels/lnInclude/kEpsilon.C
+ed895f97ed337f018e90fafdda786a360a7411b9c300dad5357972982920fa51  applications/modules/incompressibleFluid/incompressibleFluid.C
+9772e0a626a07dae5387ae635a9e096c212fb20a76c679a1b5f10124cc770f32  applications/solvers/foamRun/foamRun.C
+45:    const scalarField& y = mtm.yb()[patchi];
+51:    const volScalarField& k = tk();
+74:        const scalar yPlus = Cmu25*y[facei]*sqrt(k[celli])/nuw[facei];
+76:        if (yPlus > nutw.yPlusLam())
+81:               *Cmu25*sqrt(k[celli])
+84:            epsilon[facei] =
+85:                Cmu75*k[celli]*sqrt(k[celli])/(nutw.kappa()*y[facei]);
+91:            epsilon[facei] = 2*k[celli]*nuw[facei]/sqr(y[facei]);
+99:void Foam::epsilonWallFunctionFvPatchScalarField::updateCoeffsMaster()
+116:            static_cast<const volScalarField&>
+122:    const volScalarField::Boundary& epsilonBf = epsilon.boundaryField();
+125:    mtm.yb();
+146:    wallCellGPtr_.reset(patchFieldsToWallCellField(Gpfs).ptr());
+147:    wallCellEpsilonPtr_.reset(patchFieldsToWallCellField(epsilonPfs).ptr());
+151:        (1 - wallCellFraction())*scalarField(G, wallCells())
+152:      + wallCellFraction()*wallCellGPtr_();
+154:        (1 - wallCellFraction())*scalarField(epsilon, wallCells())
+155:      + wallCellFraction()*wallCellEpsilonPtr_();
+169:    matrix.setValues(wallCells(), wallCellEpsilonPtr_(), wallCellFraction());
+242:void Foam::epsilonWallFunctionFvPatchScalarField::updateCoeffs()
+251:    updateCoeffsMaster();
+253:    operator==(patchInternalField());
+255:    fvPatchScalarField::updateCoeffs();
+272:            << "updateCoeffs must be called before manipulateMatrix"
+76:    Cmu_(dict.lookupOrDefault<scalar>("Cmu", dimless, 0.09)),
+77:    kappa_(dict.lookupOrDefault<scalar>("kappa", dimless, 0.41)),
+78:    E_(dict.lookupOrDefault<scalar>("E", dimless, 9.8)),
+143:    const scalar ypl0 = 12.0;
+145:    scalar ypl = ypl0;
+147:    for (int i=0; i<10; i++)
+149:        ypl = log(max(E*ypl, 1))/kappa;
+155:    if (ypl > ypl0)
+159:        for (int i=0; i<10; i++)
+161:            ypl = log(max(E*ypl, 1))/kappa;
+41:tmp<volScalarField> kEpsilon<BasicMomentumTransportModel>::boundEpsilon()
+50:void kEpsilon<BasicMomentumTransportModel>::correctNut()
+52:    this->nut_ = boundEpsilon()/epsilon_;
+193:    bound(k_, this->kMin_);
+194:    boundEpsilon();
+262:    epsilon_.boundaryFieldRef().updateCoeffs();
+281:    solve(epsEqn);
+283:    boundEpsilon();
+301:    solve(kEqn);
+303:    bound(k_, this->kMin_);
+305:    correctNut();
+226:void Foam::solvers::incompressibleFluid::postCorrector()
+228:    if (pimple.correctTransport())
+231:        momentumTransport->correct();
+139:        while (pimple.loop())
+148:            solver.postCorrector();
+151:        solver.postSolve();
+153:        runTime.write();

@@ -1,0 +1,10 @@
+group,classification,records,uniqueFaces,uniqueFaceTimeKeys,closerWithin1Pct
+A0,all,315,38,315,187
+A0,opposite_closer,304,38,304,187
+A0,same_closer,11,4,11,0
+C0,all,238,38,238,158
+C0,opposite_closer,226,38,226,158
+C0,same_closer,12,7,12,0
+union,all,553,40,457,345
+union,opposite_closer,530,40,443,345
+union,same_closer,23,7,23,0
