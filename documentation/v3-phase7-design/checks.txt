@@ -1,0 +1,30 @@
+wall mismatch 224 62.62786665233267
+AC min max [5.51000000e+01 7.60090853e-02 1.96338810e-02 4.22190001e-03
+ 1.79645498e+01 7.34640000e+04 6.40390453e-01] [6.00000000e+01 7.60820178e-02 1.96490983e-02 4.23511965e-03
+ 1.80035257e+01 7.34640000e+04 6.42057048e-01]
+blade/interface (np.int64(451005), np.float64(0.001154700666666772)) (np.int64(179329), np.float64(0.008816870979357131))
+nut mismatch [0.00000000e+00 2.22044605e-16 2.22044605e-16] max cell 45923 [0.02121371 0.03461467 0.08846154]
+blade checks [30.83750868] [77.32940479] [0.0011547]
+distance differences [('blade', 0), ('tip', 0), ('shaft', 0), ('upper', 0), ('bottom', 0), ('lid', 32), ('side', 192)]
+multiwall 208
+coverage 0.3279605896113493
+omega r bins [(0, np.float64(5.363524601446645)), (0.05, np.float64(3.2207040720397044)), (0.1, np.float64(1.5971901386502463)), (0.15, np.float64(0.6376317230964624))]
+finite True 0.00018610179278054083 0.00022976076218950302
+prior match
+A 1536 1.4210854715202004e-14
+B 15830 2.7755575615628914e-17
+C 14994 4.440892098500626e-16
+Uf deviation from centre line interpolation
+175293 0.0029844830081031913
+184412 0.0249187762734154
+184413 0.012231403458027285
+184414 0.0028343160271815954
+peak strain percentile 93.09895833333334
+peak wall formula [0.64205705] 0.6420570479135852
+blade wall closure relative errors median/max, within 0.1% 1.5543122344752192e-15 2.403632848313464e-13 1536
+tip wall closure relative errors median/max, within 0.1% 9.026113190202523e-14 2.403632848313464e-13 40
+nut b'[0 2 -1 0 0 0 0]' [b'nutkWallFunction', b'nutkWallFunction']
+k b'[0 2 -2 0 0 0 0]' [b'kqRWallFunction', b'kqRWallFunction']
+epsilon b'[0 2 -3 0 0 0 0]' [b'epsilonWallFunction', b'epsilonWallFunction']
+wallShearStress b'[0 2 -2 0 0 0 0]' [b'calculated', b'calculated']
+B ratio 5.166315341142454
