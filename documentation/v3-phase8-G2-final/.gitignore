@@ -1,0 +1,8 @@
+*-work.txt
+work.txt
+log.*
+resource.csv
+volatile/
+*.npy
+*.npz
+__pycache__/
